@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Café Interlude — A late-night jazz lounge and specialty coffee bar. Between the notes, find your cup. Open noon to midnight." />
+  <meta name="keywords" content="jazz café, specialty coffee, late night coffee, jazz lounge, vinyl café, espresso bar" />
+  <meta name="theme-color" content="#0D1B2A" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Café Interlude — Between the Notes, Find Your Cup" />
+  <meta property="og:description" content="A late-night jazz lounge and specialty coffee bar. Midnight navy, aged brass, velvet, vinyl, and very good espresso." />
+  <meta property="og:type" content="website" />
+  <title>Café Interlude — Between the Notes, Find Your Cup</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0D1B2A;
+      --navy-mid: #162234;
+      --slate: #1E2B3A;
+      --brass: #C9A84C;
+      --brass-dim: #9a7c34;
+      --brass-glow: rgba(201,168,76,0.15);
+      --ivory: #F2EED9;
+      --ivory-dim: #d9d4bb;
+      --tobacco: #7A5C3A;
+      --tobacco-light: #a07a52;
+      --cream: #F7F3E3;
+      --text-main: #E8E0C8;
+      --text-dim: #8a8070;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--navy);
+      color: var(--text-main);
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--brass);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s, width 0.25s, height 0.25s, opacity 0.25s;
+      mix-blend-mode: screen;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--brass);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s ease, width 0.25s, height 0.25s, opacity 0.25s;
+      opacity: 0.5;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      transition: background 0.5s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(13,27,42,0.95);
+      backdrop-filter: blur(12px);
+      padding: 1rem 4rem;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.9rem;
+      text-decoration: none;
+    }
+    .nav-logo svg { width: 38px; height: 38px; }
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--ivory);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex; gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 200;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--brass);
+      transition: width 0.35s;
+    }
+    .nav-links a:hover { color: var(--brass); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-reserve {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--brass);
+      padding: 0.6rem 1.4rem;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .nav-reserve:hover { background: var(--ivory); }
+
+    /* hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      background: none; border: none;
+    }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 1px;
+      background: var(--brass);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    /* Animated jazz waveform background */
+    .hero-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      opacity: 0.35;
+    }
+
+    /* grain overlay */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+      background-size: 180px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.6;
+    }
+
+    /* radial vignette */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(13,27,42,0.85) 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* brass glow orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .hero-orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      top: -100px; left: -150px;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+    .hero-orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(122,92,58,0.14) 0%, transparent 70%);
+      bottom: -80px; right: -100px;
+      animation: orbFloat 15s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes orbFloat {
+      from { transform: translate(0,0) scale(1); }
+      to { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 200;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s 0.4s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--ivory);
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1.2s 0.6s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--brass);
+    }
+
+    .hero-divider {
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      margin: 2.5rem auto;
+      opacity: 0;
+      animation: fadeUp 1s 1s forwards;
+    }
+    .hero-divider-line {
+      width: 80px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--brass));
+    }
+    .hero-divider-line.right {
+      background: linear-gradient(to left, transparent, var(--brass));
+    }
+    .hero-divider-diamond {
+      width: 6px; height: 6px;
+      background: var(--brass);
+      transform: rotate(45deg);
+    }
+
+    .hero-tagline {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--ivory-dim);
+      letter-spacing: 0.06em;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+
+    .hero-cta-group {
+      display: flex; gap: 1.5rem; justify-content: center;
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeUp 1s 1.5s forwards;
+    }
+    .btn-primary {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--brass);
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      border: 1px solid var(--brass);
+      cursor: none;
+      transition: background 0.35s, color 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--ivory);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+      z-index: -1;
+    }
+    .btn-primary:hover { color: var(--navy); background: var(--ivory); }
+    .btn-secondary {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--brass);
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      border: 1px solid rgba(201,168,76,0.35);
+      cursor: none;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .btn-secondary:hover { border-color: var(--brass); color: var(--ivory); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 2s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--brass), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MARQUEE BAND ── */
+    .marquee-band {
+      background: var(--brass);
+      padding: 0.8rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-flex;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-item {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--navy);
+      padding: 0 2.5rem;
+    }
+    .marquee-dot { color: var(--navy); opacity: 0.5; }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 8rem 4rem; }
+    .section-label {
+      font-size: 0.58rem;
+      font-weight: 200;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 30px; height: 1px;
+      background: var(--brass);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--ivory);
+    }
+    .section-title em { font-style: italic; color: var(--brass); }
+
+    /* reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* ── STORY SECTION ── */
+    #story {
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    #story-section { background: var(--navy); padding: 8rem 0; }
+    #story-section > * { max-width: 1400px; margin: 0 auto; padding: 0 4rem; }
+
+    .story-visual {
+      position: relative;
+      height: 600px;
+    }
+    .story-img-frame {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+    .story-img-frame::before {
+      content: '';
+      position: absolute;
+      top: -20px; left: -20px; right: 20px; bottom: 20px;
+      border: 1px solid rgba(201,168,76,0.1);
+      z-index: -1;
+    }
+    .story-svg-scene {
+      width: 100%; height: 100%;
+      background: var(--slate);
+    }
+
+    .story-text { padding: 2rem 0; }
+    .story-body {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--ivory-dim);
+      margin-top: 2rem;
+    }
+    .story-body p { margin-bottom: 1.5rem; }
+    .story-pull {
+      border-left: 2px solid var(--brass);
+      padding-left: 2rem;
+      margin: 2.5rem 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      line-height: 1.5;
+      color: var(--brass);
+    }
+    .story-hours {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .hours-item {}
+    .hours-day {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.3rem;
+    }
+    .hours-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--ivory);
+    }
+
+    /* ── AMBIENCE SECTION ── */
+    #ambience { background: var(--slate); padding: 8rem 4rem; }
+    .ambience-inner { max-width: 1400px; margin: 0 auto; }
+    .ambience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 4rem;
+    }
+    .ambience-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--navy-mid);
+    }
+    .ambience-card:first-child { grid-row: span 2; aspect-ratio: auto; }
+    .ambience-card-svg {
+      width: 100%; height: 100%;
+      display: block;
+      transition: transform 0.8s ease;
+    }
+    .ambience-card:hover .ambience-card-svg { transform: scale(1.04); }
+    .ambience-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,27,42,0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex; align-items: flex-end; padding: 2rem;
+    }
+    .ambience-card:hover .ambience-card-overlay { opacity: 1; }
+    .ambience-card-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    /* ── MENU SECTION ── */
+    #menu-section { background: var(--navy); padding: 8rem 4rem; }
+    .menu-inner { max-width: 1200px; margin: 0 auto; }
+    .menu-header { text-align: center; margin-bottom: 5rem; }
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 0; margin-top: 3rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .menu-tab {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      color: var(--text-dim);
+      cursor: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.3s, border-color 0.3s;
+      position: relative;
+      bottom: -1px;
+      background: none; border-top: none; border-left: none; border-right: none;
+    }
+    .menu-tab.active { color: var(--brass); border-bottom-color: var(--brass); }
+    .menu-tab:hover { color: var(--ivory); }
+
+    .menu-panel { display: none; padding: 4rem 0; }
+    .menu-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5rem; }
+    .menu-item {
+      display: flex; justify-content: space-between;
+      align-items: baseline;
+      padding: 1.3rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .menu-item-info {}
+    .menu-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--ivory);
+      display: block;
+    }
+    .menu-item-desc {
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+      font-style: italic;
+    }
+    .menu-item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--brass);
+      white-space: nowrap;
+      padding-left: 2rem;
+    }
+
+    /* ── VINYL / EXPERIENCE SECTION ── */
+    #vinyl { background: var(--navy-mid); padding: 8rem 4rem; }
+    .vinyl-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8rem; align-items: center;
+    }
+    .vinyl-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .vinyl-record {
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #1a1a1a 0deg, #2a2a2a 2deg, #1a1a1a 4deg,
+        #2a2a2a 6deg, #1a1a1a 8deg, #2a2a2a 10deg,
+        #1a1a1a 12deg, #2a2a2a 14deg, #1a1a1a 16deg
+      );
+      position: relative;
+      box-shadow:
+        0 0 0 2px #333,
+        0 20px 60px rgba(0,0,0,0.7),
+        0 0 40px rgba(201,168,76,0.08);
+      animation: recordSpin 10s linear infinite;
+    }
+    @keyframes recordSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-record::before {
+      content: '';
+      position: absolute; inset: 30%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #C9A84C 0%, #9a7c34 40%, #6b5220 100%);
+    }
+    .vinyl-record::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--navy);
+      transform: translate(-50%,-50%);
+      z-index: 2;
+    }
+    .vinyl-grooves {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle,
+        transparent 0px,
+        transparent 4px,
+        rgba(255,255,255,0.02) 5px,
+        transparent 6px
+      );
+    }
+
+    .vinyl-text {}
+    .vinyl-body {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--ivory-dim);
+      margin-top: 2rem;
+    }
+    .vinyl-rules {
+      margin-top: 3rem;
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .rule-item {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+    }
+    .rule-icon {
+      width: 28px; height: 28px;
+      border: 1px solid var(--brass);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .rule-icon svg { width: 12px; height: 12px; stroke: var(--brass); fill: none; }
+    .rule-text {
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--ivory-dim);
+      padding-top: 0.3rem;
+    }
+
+    /* ── LIVE JAZZ SECTION ── */
+    #live { background: var(--navy); padding: 8rem 4rem; }
+    .live-inner { max-width: 1200px; margin: 0 auto; }
+    .live-banner {
+      background: var(--slate);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .live-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -10%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .live-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--brass);
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(201,168,76,0); }
+    }
+    .live-info {}
+    .live-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 0.6rem;
+    }
+    .live-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--ivory);
+    }
+    .live-detail {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      margin-top: 0.5rem;
+    }
+    .performers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .performer-card {
+      padding: 2rem;
+      border: 1px solid rgba(201,168,76,0.1);
+      background: var(--slate);
+      transition: border-color 0.4s, transform 0.4s;
+    }
+    .performer-card:hover {
+      border-color: rgba(201,168,76,0.35);
+      transform: translateY(-4px);
+    }
+    .performer-img {
+      width: 100%; aspect-ratio: 1;
+      background: var(--navy);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .performer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--ivory);
+    }
+    .performer-role {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-top: 0.3rem;
+    }
+    .performer-desc {
+      font-size: 0.75rem;
+      line-height: 1.7;
+      color: var(--text-dim);
+      margin-top: 0.8rem;
+    }
+
+    /* ── ABOUT / PHILOSOPHY ── */
+    #about { background: var(--navy-mid); padding: 10rem 4rem; }
+    .about-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--ivory);
+      max-width: 900px;
+      margin: 3rem auto;
+      position: relative;
+    }
+    .about-quote::before {
+      content: '"';
+      position: absolute;
+      top: -2rem; left: -1rem;
+      font-size: 8rem;
+      color: rgba(201,168,76,0.08);
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-top: 6rem;
+      text-align: left;
+    }
+    .about-pillar {
+      padding: 2.5rem;
+      border: 1px solid rgba(201,168,76,0.1);
+      background: var(--navy);
+      position: relative;
+    }
+    .about-pillar::before {
+      content: attr(data-num);
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: rgba(201,168,76,0.06);
+      line-height: 1;
+    }
+    .about-pillar-icon {
+      margin-bottom: 1.5rem;
+    }
+    .about-pillar-icon svg { width: 24px; height: 24px; stroke: var(--brass); fill: none; }
+    .about-pillar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--ivory);
+      margin-bottom: 0.8rem;
+    }
+    .about-pillar-body {
+      font-size: 0.8rem;
+      line-height: 1.9;
+      color: var(--text-dim);
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--navy); padding: 8rem 4rem; }
+    .gallery-inner { max-width: 1400px; margin: 0 auto; }
+    .gallery-masonry {
+      columns: 3;
+      column-gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item svg {
+      width: 100%; display: block;
+      transition: transform 0.7s ease;
+    }
+    .gallery-item:hover svg { transform: scale(1.03); }
+
+    /* ── VISIT SECTION ── */
+    #visit { background: var(--slate); padding: 8rem 4rem; }
+    .visit-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    }
+    .visit-info {}
+    .visit-address {
+      font-family: 'IM Fell English', serif;
+      font-size: 1rem;
+      color: var(--ivory-dim);
+      line-height: 2;
+      margin-top: 2rem;
+    }
+    .visit-detail-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .visit-detail {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .visit-detail-icon { color: var(--brass); margin-top: 0.1rem; }
+    .visit-detail-text { font-size: 0.8rem; line-height: 1.7; color: var(--ivory-dim); }
+    .visit-map {
+      background: var(--navy);
+      border: 1px solid rgba(201,168,76,0.15);
+      min-height: 400px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── SIGN / NEWSLETTER ── */
+    #newsletter {
+      background: var(--brass);
+      padding: 6rem 4rem;
+      text-align: center;
+    }
+    .newsletter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+    .newsletter-sub {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: rgba(13,27,42,0.6);
+      margin-bottom: 2.5rem;
+    }
+    .newsletter-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 0;
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      background: var(--navy);
+      border: none;
+      color: var(--ivory);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      outline: none;
+    }
+    .newsletter-form input::placeholder { color: var(--text-dim); }
+    .newsletter-form button {
+      padding: 1rem 1.8rem;
+      background: var(--navy);
+      color: var(--brass);
+      border: none;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .newsletter-form button:hover { background: #0a1520; color: var(--ivory); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f18;
+      padding: 5rem 4rem 3rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    .footer-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem;
+    }
+    .footer-brand {}
+    .footer-logo {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+    .footer-tagline {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .footer-social { display: flex; gap: 1rem; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .footer-social a:hover { border-color: var(--brass); color: var(--brass); }
+    .footer-col-title {
+      font-size: 0.58rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 1.5rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .footer-links a {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--ivory); }
+    .footer-bottom {
+      max-width: 1400px; margin: 3rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+    }
+
+    /* ── MOBILE NAV DRAWER ── */
+    .nav-drawer {
+      position: fixed; inset: 0;
+      background: var(--navy);
+      z-index: 90;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem;
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.77,0,0.18,1);
+    }
+    .nav-drawer.open { transform: translateX(0); }
+    .nav-drawer a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: var(--ivory);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.3s;
+    }
+    .nav-drawer a:hover { color: var(--brass); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      #story { grid-template-columns: 1fr; gap: 3rem; }
+      .story-visual { height: 350px; }
+      .vinyl-inner { grid-template-columns: 1fr; gap: 4rem; }
+      .vinyl-visual { display: none; }
+      .performers-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .ambience-grid { grid-template-columns: 1fr 1fr; }
+      .ambience-card:first-child { grid-row: span 1; aspect-ratio: 3/4; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav.scrolled { padding: 0.9rem 1.5rem; }
+      .nav-links, .nav-reserve { display: none; }
+      .nav-hamburger { display: flex; }
+      section { padding: 5rem 1.5rem; }
+      #story { padding: 5rem 1.5rem; }
+      .menu-panel.active { grid-template-columns: 1fr; }
+      .performers-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .visit-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery-masonry { columns: 2; }
+      .ambience-grid { grid-template-columns: 1fr; }
+      .live-banner { grid-template-columns: 1fr; gap: 1.5rem; }
+      .newsletter-form { flex-direction: column; }
+      .hero-cta-group { flex-direction: column; align-items: center; }
+      .story-hours { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .gallery-masonry { columns: 1; }
+      .hero-title { font-size: 3.5rem; }
+    }
+    @media (pointer: coarse) {
+      .cursor, .cursor-ring { display: none; }
+      body { cursor: auto; }
+      a, button { cursor: pointer; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <!-- Trumpet Line Logo -->
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="#C9A84C" stroke-width="1"/>
+        <path d="M8 26 C8 26 10 22 14 20 C18 18 20 16 22 13 C24 10 26 8 28 9 C30 10 30 12 28 14 C26 16 24 17 24 20 C24 23 26 26 29 28 C31 30 32 32 30 33 C28 34 25 31 22 28" 
+              stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <circle cx="9" cy="27" r="3" stroke="#C9A84C" stroke-width="1" fill="none"/>
+      </svg>
+      <span class="nav-logo-text">Café Interlude</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#story-section">Our Story</a></li>
+      <li><a href="#menu-section">Menu</a></li>
+      <li><a href="#vinyl">Experience</a></li>
+      <li><a href="#live">Live Jazz</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a href="#visit" class="nav-reserve">Reserve a Table</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-drawer" id="navDrawer">
+    <a href="#story-section" onclick="closeDrawer()">Our Story</a>
+    <a href="#menu-section" onclick="closeDrawer()">Menu</a>
+    <a href="#vinyl" onclick="closeDrawer()">Experience</a>
+    <a href="#live" onclick="closeDrawer()">Live Jazz</a>
+    <a href="#visit" onclick="closeDrawer()">Visit</a>
+    <a href="#visit" class="btn-primary" onclick="closeDrawer()">Reserve</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <canvas class="hero-canvas" id="waveCanvas"></canvas>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Noon — Midnight &nbsp;·&nbsp; Vinyl Only &nbsp;·&nbsp; Very Good Espresso</p>
+      <h1 class="hero-title">Café<br/><em>Interlude</em></h1>
+      <div class="hero-divider">
+        <div class="hero-divider-line"></div>
+        <div class="hero-divider-diamond"></div>
+        <div class="hero-divider-line right"></div>
+      </div>
+      <p class="hero-tagline">Between the notes, find your cup.</p>
+      <div class="hero-cta-group">
+        <a href="#menu-section" class="btn-primary">Explore the Menu</a>
+        <a href="#live" class="btn-secondary">Tonight's Set</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-inner" id="marqueeInner">
+      <span class="marquee-item">Specialty Espresso</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Vinyl Only Jazz</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Open Noon to Midnight</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Harlem 1952 × Tokyo Kissaten</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Live Quartet Fridays & Saturdays</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">No Hurry. No Timer. No Neon.</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Specialty Espresso</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Vinyl Only Jazz</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Open Noon to Midnight</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Harlem 1952 × Tokyo Kissaten</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Live Quartet Fridays & Saturdays</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">No Hurry. No Timer. No Neon.</span><span class="marquee-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div id="story-section">
+    <div id="story">
+      <div class="story-visual reveal">
+        <div class="story-img-frame">
+          <!-- Jazz Lounge SVG Illustration -->
+          <svg class="story-svg-scene" viewBox="0 0 580 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="580" height="600" fill="#162234"/>
+            <!-- Brick wall pattern -->
+            <pattern id="brick" x="0" y="0" width="60" height="25" patternUnits="userSpaceOnUse">
+              <rect width="60" height="25" fill="none"/>
+              <rect x="1" y="1" width="57" height="22" fill="#1a2a3a" rx="1"/>
+            </pattern>
+            <rect width="580" height="300" fill="url(#brick)" opacity="0.4"/>
+            <!-- Floor -->
+            <rect y="480" width="580" height="120" fill="#0f1e2e"/>
+            <!-- Bar counter -->
+            <rect x="30" y="380" width="200" height="100" fill="#3d2b1a" rx="3"/>
+            <rect x="30" y="375" width="200" height="12" fill="#7A5C3A" rx="2"/>
+            <!-- Brass rail -->
+            <rect x="30" y="408" width="200" height="4" fill="#C9A84C" opacity="0.8" rx="2"/>
+            <!-- Coffee machine -->
+            <rect x="60" y="300" width="80" height="75" fill="#1a2a3a" rx="4"/>
+            <rect x="65" y="310" width="70" height="35" fill="#0d1b2a" rx="3"/>
+            <circle cx="100" cy="327" r="14" fill="#1a2a3a" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="100" cy="327" r="8" fill="#0d1b2a"/>
+            <rect x="80" y="348" width="12" height="25" fill="#C9A84C" opacity="0.6" rx="6"/>
+            <rect x="108" y="348" width="12" height="25" fill="#C9A84C" opacity="0.6" rx="6"/>
+            <!-- Coffee steam -->
+            <path d="M86 345 C86 335 92 330 86 320" stroke="#F2EED9" stroke-width="1.5" fill="none" opacity="0.3" stroke-linecap="round"/>
+            <path d="M100 342 C100 332 106 327 100 317" stroke="#F2EED9" stroke-width="1.5" fill="none" opacity="0.3" stroke-linecap="round"/>
+            <!-- Shelves with cups and tins -->
+            <rect x="40" y="200" width="180" height="3" fill="#7A5C3A"/>
+            <rect x="40" y="250" width="180" height="3" fill="#7A5C3A"/>
+            <!-- Cups on shelf -->
+            <ellipse cx="60" cy="198" rx="9" ry="5" fill="#F2EED9" opacity="0.7"/>
+            <rect x="51" y="180" width="18" height="18" fill="#F2EED9" opacity="0.7" rx="2"/>
+            <ellipse cx="90" cy="198" rx="9" ry="5" fill="#C9A84C" opacity="0.7"/>
+            <rect x="81" y="180" width="18" height="18" fill="#C9A84C" opacity="0.7" rx="2"/>
+            <ellipse cx="120" cy="198" rx="9" ry="5" fill="#F2EED9" opacity="0.5"/>
+            <rect x="111" y="180" width="18" height="18" fill="#F2EED9" opacity="0.5" rx="2"/>
+            <!-- Coffee tins -->
+            <ellipse cx="155" cy="197" rx="12" ry="6" fill="#7A5C3A"/>
+            <rect x="143" y="174" width="24" height="23" fill="#7A5C3A" rx="3"/>
+            <text x="155" y="188" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">BLEND</text>
+            <!-- Turntable -->
+            <rect x="350" y="310" width="160" height="100" fill="#1a2a3a" rx="4"/>
+            <rect x="360" y="320" width="140" height="80" fill="#0d1b2a" rx="3"/>
+            <circle cx="430" cy="360" r="35" fill="#111"/>
+            <circle cx="430" cy="360" r="28" fill="#1a1a1a"/>
+            <circle cx="430" cy="360" r="8" fill="#C9A84C" opacity="0.8"/>
+            <circle cx="430" cy="360" r="3" fill="#0d1b2a"/>
+            <line x1="445" y1="325" x2="460" y2="340" stroke="#C9A84C" stroke-width="2"/>
+            <circle cx="460" cy="340" r="3" fill="#C9A84C" opacity="0.6"/>
+            <!-- Vinyl records on wall -->
+            <circle cx="490" cy="140" r="40" fill="#111" stroke="#333" stroke-width="2"/>
+            <circle cx="490" cy="140" r="12" fill="#C9A84C" opacity="0.4"/>
+            <circle cx="490" cy="140" r="4" fill="#111"/>
+            <!-- Jazz poster - Coltrane -->
+            <rect x="340" y="100" width="100" height="130" fill="#0d1b2a" stroke="#C9A84C" stroke-width="1"/>
+            <rect x="348" y="108" width="84" height="70" fill="#1a2a3a"/>
+            <text x="390" y="150" text-anchor="middle" fill="#C9A84C" font-size="9" font-family="serif" font-style="italic">COLTRANE</text>
+            <text x="390" y="165" text-anchor="middle" fill="#F2EED9" font-size="7" font-family="sans-serif" opacity="0.6">A Love Supreme</text>
+            <rect x="348" y="185" width="84" height="2" fill="#C9A84C" opacity="0.3"/>
+            <text x="390" y="215" text-anchor="middle" fill="#C9A84C" font-size="6" font-family="sans-serif">LIVE · 1964</text>
+            <!-- Miles poster -->
+            <rect x="160" y="80" width="80" height="105" fill="#0d1b2a" stroke="#C9A84C" stroke-width="1"/>
+            <rect x="166" y="86" width="68" height="55" fill="#162234"/>
+            <text x="200" y="118" text-anchor="middle" fill="#C9A84C" font-size="8" font-family="serif" font-style="italic">MILES</text>
+            <text x="200" y="130" text-anchor="middle" fill="#F2EED9" font-size="6" font-family="sans-serif" opacity="0.6">Kind of Blue</text>
+            <!-- Candle on table -->
+            <circle cx="310" cy="478" r="20" fill="#1a2a3a" opacity="0.5"/>
+            <rect x="307" y="440" width="6" height="40" fill="#F2EED9" opacity="0.7" rx="3"/>
+            <!-- Flame -->
+            <ellipse cx="310" cy="437" rx="4" ry="6" fill="#C9A84C" opacity="0.9"/>
+            <ellipse cx="310" cy="438" rx="2" ry="4" fill="#F2EED9" opacity="0.8"/>
+            <!-- Candle glow -->
+            <radialGradient id="candleGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+            </radialGradient>
+            <circle cx="310" cy="440" r="60" fill="url(#candleGlow)"/>
+            <!-- Leather chair silhouette -->
+            <rect x="30" y="450" width="100" height="50" fill="#3d2b1a" rx="5"/>
+            <rect x="25" y="420" width="110" height="35" fill="#5a3f25" rx="5"/>
+            <rect x="22" y="415" width="12" height="60" fill="#3d2b1a" rx="3"/>
+            <rect x="116" y="415" width="12" height="60" fill="#3d2b1a" rx="3"/>
+            <!-- Edison bulb string -->
+            <path d="M0 150 Q145 120 290 150 Q435 180 580 150" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.5"/>
+            <circle cx="80" cy="138" r="6" fill="#C9A84C" opacity="0.7"/>
+            <circle cx="180" cy="130" r="6" fill="#C9A84C" opacity="0.5"/>
+            <circle cx="290" cy="150" r="6" fill="#C9A84C" opacity="0.8"/>
+            <circle cx="400" cy="145" r="6" fill="#C9A84C" opacity="0.6"/>
+            <circle cx="500" cy="138" r="6" fill="#C9A84C" opacity="0.7"/>
+            <!-- Glow from bulbs -->
+            <radialGradient id="bulbGlow1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+            </radialGradient>
+            <circle cx="290" cy="180" r="80" fill="url(#bulbGlow1)"/>
+            <!-- Marble table top -->
+            <ellipse cx="310" cy="478" rx="50" ry="10" fill="#d4cec0" opacity="0.25"/>
+            <!-- Overall atmospheric overlay -->
+            <rect width="580" height="600" fill="url(#atmosphericGrad)" opacity="0.3"/>
+            <defs>
+              <radialGradient id="atmosphericGrad" cx="50%" cy="80%" r="60%">
+                <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#0d1b2a" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="story-text reveal reveal-delay-1">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">The Space<br/>Between <em>the Notes</em></h2>
+        <div class="story-body">
+          <p>Café Interlude exists in the in-between — the hour after work before dinner, the late night when you don't want to go home yet, the Sunday afternoon that simply refuses to end.</p>
+          <div class="story-pull">
+            "Music and coffee are both best experienced slowly, with full attention."
+          </div>
+          <p>Built on the belief that some moments deserve to last, Interlude is a basement jazz lounge that doubles as a specialty coffee bar. Harlem, 1952 meets Tokyo kissaten. The playlist is curated vinyl only — played on a visible turntable behind the bar. If you recognise the record, you belong here.</p>
+        </div>
+        <div class="story-hours">
+          <div class="hours-item">
+            <div class="hours-day">Monday – Thursday</div>
+            <div class="hours-time">Noon — Midnight</div>
+          </div>
+          <div class="hours-item">
+            <div class="hours-day">Friday – Saturday</div>
+            <div class="hours-time">Noon — 1 AM</div>
+          </div>
+          <div class="hours-item">
+            <div class="hours-day">Sunday</div>
+            <div class="hours-time">Noon — Midnight</div>
+          </div>
+          <div class="hours-item">
+            <div class="hours-day">Live Jazz</div>
+            <div class="hours-time">Fri & Sat · 8 – 11 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AMBIENCE -->
+  <section id="ambience">
+    <div class="ambience-inner">
+      <div class="reveal">
+        <div class="section-label">The Space</div>
+        <h2 class="section-title">Velvet, Vinyl &amp;<br/><em>Very Good Espresso</em></h2>
+      </div>
+      <div class="ambience-grid">
+        <!-- Card 1: Bar -->
+        <div class="ambience-card reveal reveal-delay-1">
+          <svg class="ambience-card-svg" viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="600" fill="#0d1b2a"/>
+            <rect width="300" height="600" fill="url(#barGrad)"/>
+            <defs>
+              <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#162234"/>
+                <stop offset="100%" stop-color="#0a1520"/>
+              </linearGradient>
+            </defs>
+            <!-- Dark walnut bar -->
+            <rect x="0" y="380" width="300" height="220" fill="#2a1a0d"/>
+            <rect x="0" y="375" width="300" height="12" fill="#7A5C3A"/>
+            <!-- Brass rail -->
+            <rect x="0" y="402" width="300" height="5" fill="#C9A84C" opacity="0.9"/>
+            <!-- Open shelving -->
+            <rect x="0" y="150" width="300" height="4" fill="#5a3f25"/>
+            <rect x="0" y="240" width="300" height="4" fill="#5a3f25"/>
+            <rect x="0" y="330" width="300" height="4" fill="#5a3f25"/>
+            <!-- Glassware -->
+            <rect x="20" y="113" width="14" height="37" fill="none" stroke="#F2EED9" stroke-width="1" opacity="0.5" rx="2"/>
+            <ellipse cx="27" cy="150" rx="9" ry="3" fill="none" stroke="#F2EED9" stroke-width="1" opacity="0.5"/>
+            <rect x="45" y="118" width="14" height="32" fill="none" stroke="#F2EED9" stroke-width="1" opacity="0.4" rx="2"/>
+            <rect x="70" y="110" width="14" height="40" fill="none" stroke="#F2EED9" stroke-width="1" opacity="0.6" rx="2"/>
+            <!-- Coffee tins row -->
+            <rect x="20" y="200" width="30" height="40" fill="#7A5C3A" rx="3"/>
+            <text x="35" y="224" text-anchor="middle" fill="#C9A84C" font-size="6" font-family="serif">ETHIOPIA</text>
+            <rect x="58" y="205" width="30" height="35" fill="#3d2b1a" rx="3"/>
+            <text x="73" y="226" text-anchor="middle" fill="#C9A84C" font-size="6" font-family="serif">COLOMBIA</text>
+            <rect x="96" y="200" width="30" height="40" fill="#5a3f25" rx="3"/>
+            <text x="111" y="224" text-anchor="middle" fill="#C9A84C" font-size="6" font-family="serif">GUATEMALA</text>
+            <!-- Espresso machine -->
+            <rect x="160" y="280" width="120" height="90" fill="#1a2a3a" rx="5"/>
+            <rect x="168" y="288" width="104" height="50" fill="#0d1b2a" rx="4"/>
+            <circle cx="200" cy="313" r="18" fill="#0d1b2a" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="200" cy="313" r="10" fill="#162234"/>
+            <circle cx="240" cy="313" r="18" fill="#0d1b2a" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="240" cy="313" r="10" fill="#162234"/>
+            <rect x="175" y="345" width="16" height="30" fill="#C9A84C" opacity="0.7" rx="8"/>
+            <rect x="228" y="345" width="16" height="30" fill="#C9A84C" opacity="0.7" rx="8"/>
+            <!-- Warm overhead glow -->
+            <radialGradient id="warmGlow" cx="50%" cy="20%" r="50%">
+              <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+            </radialGradient>
+            <rect width="300" height="600" fill="url(#warmGlow)"/>
+            <!-- Edison bulb -->
+            <line x1="150" y1="0" x2="150" y2="60" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+            <ellipse cx="150" cy="72" rx="12" ry="16" fill="#C9A84C" opacity="0.25"/>
+            <ellipse cx="150" cy="72" rx="6" ry="8" fill="#F2EED9" opacity="0.4"/>
+          </svg>
+          <div class="ambience-card-overlay">
+            <div class="ambience-card-label">The Bar</div>
+          </div>
+        </div>
+        <!-- Card 2: Seating -->
+        <div class="ambience-card reveal reveal-delay-1">
+          <svg class="ambience-card-svg" viewBox="0 0 300 375" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="375" fill="#1E2B3A"/>
+            <!-- Chair -->
+            <rect x="60" y="200" width="120" height="60" fill="#4a3020" rx="6"/>
+            <rect x="50" y="160" width="140" height="45" fill="#5c3d24" rx="6"/>
+            <rect x="44" y="155" width="16" height="80" fill="#4a3020" rx="4"/>
+            <rect x="188" y="155" width="16" height="80" fill="#4a3020" rx="4"/>
+            <!-- Marble table -->
+            <ellipse cx="150" cy="310" rx="80" ry="18" fill="#c8c0b0" opacity="0.35"/>
+            <rect x="90" y="290" width="120" height="22" fill="#c8c0b0" opacity="0.3" rx="2"/>
+            <!-- Candle on table -->
+            <rect x="144" y="268" width="6" height="25" fill="#F2EED9" opacity="0.8" rx="2"/>
+            <ellipse cx="147" cy="264" rx="5" ry="7" fill="#C9A84C" opacity="0.9"/>
+            <ellipse cx="147" cy="266" rx="2.5" ry="4" fill="#F2EED9" opacity="0.8"/>
+            <radialGradient id="cGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+            </radialGradient>
+            <circle cx="147" cy="280" r="70" fill="url(#cGlow)"/>
+            <!-- Posters on wall -->
+            <rect x="20" y="30" width="70" height="90" fill="#0d1b2a" stroke="#C9A84C" stroke-width="0.8"/>
+            <text x="55" y="72" text-anchor="middle" fill="#C9A84C" font-size="8" font-family="serif" font-style="italic">ELLA</text>
+            <text x="55" y="86" text-anchor="middle" fill="#F2EED9" font-size="5" opacity="0.5">Fitzgerald</text>
+            <rect x="210" y="20" width="70" height="95" fill="#0d1b2a" stroke="#C9A84C" stroke-width="0.8"/>
+            <text x="245" y="65" text-anchor="middle" fill="#C9A84C" font-size="8" font-family="serif" font-style="italic">MILES</text>
+            <!-- Warm light from above -->
+            <radialGradient id="seatGlow" cx="50%" cy="0%" r="70%">
+              <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+            </radialGradient>
+            <rect width="300" height="375" fill="url(#seatGlow)"/>
+          </svg>
+          <div class="ambience-card-overlay">
+            <div class="ambience-card-label">Club Chairs</div>
+          </div>
+        </div>
+        <!-- Card 3: Turntable -->
+        <div class="ambience-card reveal reveal-delay-2">
+          <svg class="ambience-card-svg" viewBox="0 0 300 375" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="375" fill="#162234"/>
+            <!-- Shelf -->
+            <rect x="0" y="200" width="300" height="8" fill="#5a3f25"/>
+            <!-- Turntable on shelf -->
+            <rect x="50" y="150" width="200" height="52" fill="#1a2a3a" rx="4"/>
+            <rect x="58" y="156" width="184" height="42" fill="#0d1b2a" rx="3"/>
+            <circle cx="155" cy="177" r="36" fill="#111"/>
+            <circle cx="155" cy="177" r="28" fill="#1a1a1a"/>
+            <!-- vinyl grooves effect -->
+            <circle cx="155" cy="177" r="24" fill="none" stroke="#222" stroke-width="1"/>
+            <circle cx="155" cy="177" r="20" fill="none" stroke="#222" stroke-width="1"/>
+            <circle cx="155" cy="177" r="16" fill="none" stroke="#222" stroke-width="1"/>
+            <circle cx="155" cy="177" r="8" fill="#C9A84C" opacity="0.7"/>
+            <circle cx="155" cy="177" r="3" fill="#0d1b2a"/>
+            <!-- Tonearm -->
+            <line x1="195" y1="157" x2="172" y2="180" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="195" cy="157" r="4" fill="#C9A84C" opacity="0.8"/>
+            <!-- Records leaning against wall -->
+            <rect x="30" y="100" width="45" height="48" fill="#111" rx="2" transform="rotate(-5 30 100)"/>
+            <circle cx="50" cy="124" r="12" fill="#1a1a1a" transform="rotate(-5 30 100)"/>
+            <circle cx="50" cy="124" r="4" fill="#C9A84C" opacity="0.5" transform="rotate(-5 30 100)"/>
+            <rect x="80" y="103" width="45" height="48" fill="#1a1a1a" rx="2" transform="rotate(2 80 103)"/>
+            <circle cx="100" cy="127" r="12" fill="#111" transform="rotate(2 80 103)"/>
+            <!-- Text on record sleeve -->
+            <text x="53" y="90" text-anchor="middle" fill="#C9A84C" font-size="6" font-family="serif" transform="rotate(-5 30 100)">KIND OF BLUE</text>
+            <!-- Warm light -->
+            <radialGradient id="ttGlow" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+            </radialGradient>
+            <rect width="300" height="375" fill="url(#ttGlow)"/>
+            <!-- Small details: matchbook on shelf -->
+            <rect x="230" y="185" width="25" height="15" fill="#0d1b2a" stroke="#C9A84C" stroke-width="0.8" rx="1"/>
+            <text x="242" y="196" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">CI</text>
+          </svg>
+          <div class="ambience-card-overlay">
+            <div class="ambience-card-label">The Turntable</div>
+          </div>
+        </div>
+        <!-- Card 4: Ambience detail -->
+        <div class="ambience-card reveal reveal-delay-3">
+          <svg class="ambience-card-svg" viewBox="0 0 300 375" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="375" fill="#0d1b2a"/>
+            <!-- Staircase descent -->
+            <rect x="0" y="280" width="300" height="95" fill="#162234"/>
+            <rect x="0" y="265" width="300" height="18" fill="#1E2B3A"/>
+            <rect x="0" y="248" width="260" height="18" fill="#1a2839"/>
+            <rect x="0" y="231" width="220" height="18" fill="#162234"/>
+            <rect x="0" y="214" width="180" height="18" fill="#1E2B3A"/>
+            <!-- Brass handrail -->
+            <path d="M10 280 L10 200" stroke="#C9A84C" stroke-width="2" fill="none" opacity="0.8"/>
+            <path d="M10 200 L50 200" stroke="#C9A84C" stroke-width="2" fill="none" opacity="0.8"/>
+            <!-- Street level door -->
+            <rect x="80" y="20" width="140" height="180" fill="#0a1520" rx="2"/>
+            <rect x="84" y="24" width="132" height="172" fill="#0d1b2a"/>
+            <!-- Brass placard -->
+            <rect x="115" y="80" width="70" height="40" fill="#C9A84C" opacity="0.15" rx="1"/>
+            <rect x="118" y="83" width="64" height="34" fill="#C9A84C" opacity="0.12" rx="1"/>
+            <text x="150" y="99" text-anchor="middle" fill="#C9A84C" font-size="7" font-family="serif">CAFÉ</text>
+            <text x="150" y="110" text-anchor="middle" fill="#C9A84C" font-size="7" font-family="serif">INTERLUDE</text>
+            <!-- Chalkboard at door -->
+            <rect x="220" y="100" width="70" height="90" fill="#0a1520" stroke="#5a3f25" stroke-width="2" rx="2"/>
+            <text x="255" y="118" text-anchor="middle" fill="#F2EED9" font-size="5" font-family="serif" opacity="0.7">Tonight on</text>
+            <text x="255" y="130" text-anchor="middle" fill="#F2EED9" font-size="5" font-family="serif" opacity="0.7">the Turntable</text>
+            <line x1="228" y1="135" x2="282" y2="135" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+            <text x="255" y="148" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">Coltrane</text>
+            <text x="255" y="160" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">Kind of Blue</text>
+            <text x="255" y="172" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">Ella Live</text>
+            <!-- Atmospheric glow from below -->
+            <radialGradient id="stairGlow" cx="30%" cy="100%" r="60%">
+              <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+            </radialGradient>
+            <rect width="300" height="375" fill="url(#stairGlow)"/>
+          </svg>
+          <div class="ambience-card-overlay">
+            <div class="ambience-card-label">The Descent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu-section">
+    <div class="menu-inner">
+      <div class="menu-header reveal">
+        <div class="section-label" style="justify-content:center">What We Serve</div>
+        <h2 class="section-title">The <em>Menu</em></h2>
+        <p style="color:var(--text-dim);font-size:0.8rem;margin-top:1rem;font-style:italic;">Everything available until closing. Food meant to accompany conversation — never to compete with it.</p>
+        <div class="menu-tabs">
+          <button class="menu-tab active" data-panel="coffee">Coffee</button>
+          <button class="menu-tab" data-panel="drinks">Drinks</button>
+          <button class="menu-tab" data-panel="food">Food</button>
+          <button class="menu-tab" data-panel="late">Late Night</button>
+        </div>
+      </div>
+
+      <!-- Coffee -->
+      <div class="menu-panel active reveal" id="panel-coffee">
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Espresso</span>
+              <span class="menu-item-desc">Single origin, rotates weekly · served with sparkling water</span>
+            </div>
+            <span class="menu-item-price">£3.5</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Doppio</span>
+              <span class="menu-item-desc">Double shot · our house Ethiopia Yirgacheffe</span>
+            </div>
+            <span class="menu-item-price">£4</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Cortado</span>
+              <span class="menu-item-desc">Equal parts espresso and warm milk</span>
+            </div>
+            <span class="menu-item-price">£4</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Flat White</span>
+              <span class="menu-item-desc">Ristretto base · microfoam · oat milk available</span>
+            </div>
+            <span class="menu-item-price">£4.5</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">The Interlude Latte</span>
+              <span class="menu-item-desc">House blend · dark roast · a hint of cardamom</span>
+            </div>
+            <span class="menu-item-price">£5</span>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Pour Over</span>
+              <span class="menu-item-desc">Single origin filter · V60 · 6 min. patience required</span>
+            </div>
+            <span class="menu-item-price">£5.5</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Cold Brew</span>
+              <span class="menu-item-desc">18-hour steep · Colombia Huila · over ice</span>
+            </div>
+            <span class="menu-item-price">£5</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Midnight Black</span>
+              <span class="menu-item-desc">Dark roast Americano · no frills · for the late crowd</span>
+            </div>
+            <span class="menu-item-price">£3.8</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Vietnamese Drip</span>
+              <span class="menu-item-desc">Robusta blend · condensed milk · slow drip</span>
+            </div>
+            <span class="menu-item-price">£5.5</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Kyoto Slow Drip</span>
+              <span class="menu-item-desc">Cold water drip · 8 hours · limited daily</span>
+            </div>
+            <span class="menu-item-price">£7</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="menu-panel" id="panel-drinks">
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Japanese Whisky Highball</span>
+              <span class="menu-item-desc">Suntory Toki · soda · yuzu peel</span>
+            </div>
+            <span class="menu-item-price">£12</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Espresso Negroni</span>
+              <span class="menu-item-desc">Campari · vermouth · cold brew reduction</span>
+            </div>
+            <span class="menu-item-price">£13</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Jazz Old Fashioned</span>
+              <span class="menu-item-desc">Bourbon · smoked demerara · orange · house bitters</span>
+            </div>
+            <span class="menu-item-price">£14</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Brass & Velvet</span>
+              <span class="menu-item-desc">Amaretto · espresso · cream · our signature</span>
+            </div>
+            <span class="menu-item-price">£13</span>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Still Water</span>
+              <span class="menu-item-desc">We won't charge you if you're having coffee</span>
+            </div>
+            <span class="menu-item-price">—</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Sparkling</span>
+              <span class="menu-item-desc">San Pellegrino</span>
+            </div>
+            <span class="menu-item-price">£3</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">House Chai</span>
+              <span class="menu-item-desc">Loose leaf · whole spice · warm milk</span>
+            </div>
+            <span class="menu-item-price">£4.5</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Golden Milk</span>
+              <span class="menu-item-desc">Turmeric · ginger · coconut · black pepper</span>
+            </div>
+            <span class="menu-item-price">£5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food -->
+      <div class="menu-panel" id="panel-food">
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Dark Rye Toast</span>
+              <span class="menu-item-desc">Cultured butter · sea salt · house jam · choice of preserve</span>
+            </div>
+            <span class="menu-item-price">£6</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Soft Boiled Eggs</span>
+              <span class="menu-item-desc">Two eggs · dukkah · sourdough fingers</span>
+            </div>
+            <span class="menu-item-price">£8</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Cheese Board</span>
+              <span class="menu-item-desc">Three aged varieties · quince · crackers · walnuts</span>
+            </div>
+            <span class="menu-item-price">£14</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Smoked Salmon Blini</span>
+              <span class="menu-item-desc">Buckwheat · crème fraîche · capers · dill</span>
+            </div>
+            <span class="menu-item-price">£12</span>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Dark Chocolate Pot</span>
+              <span class="menu-item-desc">70% valrhona · sea salt flakes · with shortbread</span>
+            </div>
+            <span class="menu-item-price">£7</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Almond Financier</span>
+              <span class="menu-item-desc">Brown butter · honey glaze · served warm</span>
+            </div>
+            <span class="menu-item-price">£5</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Seasonal Tart</span>
+              <span class="menu-item-desc">Changes weekly · ask your server</span>
+            </div>
+            <span class="menu-item-price">£7</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Mixed Olives</span>
+              <span class="menu-item-desc">Castelvetrano · herbs · orange zest</span>
+            </div>
+            <span class="menu-item-price">£5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Late Night -->
+      <div class="menu-panel" id="panel-late">
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">The Nightcap Espresso</span>
+              <span class="menu-item-desc">Decaf single origin · Guatemala · for those staying until close</span>
+            </div>
+            <span class="menu-item-price">£4</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Irish Coffee · Interlude Style</span>
+              <span class="menu-item-desc">Jameson Black Barrel · dark roast · lightly whipped cream</span>
+            </div>
+            <span class="menu-item-price">£12</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Affogato</span>
+              <span class="menu-item-desc">Vanilla gelato · double espresso poured tableside</span>
+            </div>
+            <span class="menu-item-price">£7</span>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Truffle Selection</span>
+              <span class="menu-item-desc">Three house chocolates · changes with the month</span>
+            </div>
+            <span class="menu-item-price">£6</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">Whisky Flight</span>
+              <span class="menu-item-desc">Three drams · curated by the bar · ask for tonight's</span>
+            </div>
+            <span class="menu-item-price">£22</span>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <span class="menu-item-name">The Last Record</span>
+              <span class="menu-item-desc">A mystery cocktail chosen by the bartender at 11pm</span>
+            </div>
+            <span class="menu-item-price">£11</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VINYL / EXPERIENCE -->
+  <section id="vinyl">
+    <div class="vinyl-inner">
+      <div class="vinyl-visual reveal">
+        <div style="position:relative">
+          <div class="vinyl-record">
+            <div class="vinyl-grooves"></div>
+          </div>
+          <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; z-index:3; pointer-events:none; animation: recordSpin 10s linear infinite reverse;">
+            <div style="font-family:'Josefin Sans'; font-size:0.45rem; letter-spacing:0.25em; color:var(--navy); margin-top:-8px; opacity:0.7; text-transform:uppercase;">A Love Supreme</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vinyl-text">
+        <div class="section-label reveal">The Experience</div>
+        <h2 class="section-title reveal reveal-delay-1">Vinyl Only.<br/><em>Always.</em></h2>
+        <p class="vinyl-body reveal reveal-delay-2">The playlist at Café Interlude is curated vinyl — no streaming, no algorithm. A visible turntable behind the bar plays at the right volume: present, never intrusive. Regulars request records. If you recognise what's playing, you're exactly where you belong.</p>
+        <div class="vinyl-rules reveal reveal-delay-3">
+          <div class="rule-item">
+            <div class="rule-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div class="rule-text">Tables are never timed. Stay for one espresso. Stay until we close. Both are welcome.</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+            </div>
+            <div class="rule-text">No phone calls inside. A small sign says: "Your call can wait. Your coffee cannot."</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg>
+            </div>
+            <div class="rule-text">Wifi is given on request only — written on a paper slip, never displayed on a sign.</div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="rule-text">Group bookings over six are gently discouraged. The sound design suffers.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE JAZZ -->
+  <section id="live">
+    <div class="live-inner">
+      <div class="reveal">
+        <div class="section-label">Live Music</div>
+        <h2 class="section-title">Friday &amp; Saturday<br/><em>8 PM — 11 PM</em></h2>
+      </div>
+
+      <div class="live-banner reveal" style="margin-top:3rem">
+        <div class="live-dot"></div>
+        <div class="live-info">
+          <div class="live-label">Performing This Week</div>
+          <div class="live-title">The Interlude Quartet</div>
+          <div class="live-detail">Piano · Double Bass · Drums · Tenor Sax &nbsp;·&nbsp; Originals & Standards</div>
+        </div>
+        <a href="#visit" class="btn-primary">Reserve for Live Night</a>
+      </div>
+
+      <div class="performers-grid" style="margin-top:5rem">
+        <div class="performer-card reveal reveal-delay-1">
+          <div class="performer-img">
+            <!-- Saxophone player illustration -->
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <rect width="200" height="200" fill="#0d1b2a"/>
+              <!-- Sax body -->
+              <path d="M100 30 C110 40 115 60 112 90 C109 120 100 145 85 160 C75 170 65 172 62 168 C59 164 62 155 70 148 C80 140 88 128 90 110 C92 92 88 70 85 55" stroke="#C9A84C" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <!-- Keys -->
+              <circle cx="105" cy="70" r="4" fill="#C9A84C" opacity="0.6"/>
+              <circle cx="108" cy="85" r="4" fill="#C9A84C" opacity="0.6"/>
+              <circle cx="107" cy="100" r="4" fill="#C9A84C" opacity="0.6"/>
+              <circle cx="102" cy="115" r="4" fill="#C9A84C" opacity="0.6"/>
+              <!-- Bell -->
+              <path d="M62 168 C50 172 40 176 38 182 C36 188 42 192 55 190 C68 188 78 178 82 168" stroke="#C9A84C" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <!-- Player silhouette (hands) -->
+              <path d="M115 60 C125 65 128 75 120 82" stroke="#C9A84C" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+              <!-- Glow -->
+              <radialGradient id="saxGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.08"/>
+                <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+              </radialGradient>
+              <rect width="200" height="200" fill="url(#saxGlow)"/>
+            </svg>
+          </div>
+          <div class="performer-name">Raphael Moné</div>
+          <div class="performer-role">Tenor Saxophone</div>
+          <p class="performer-desc">Studied at Berklee. Plays Miles and Coltrane by heart, then goes somewhere else entirely. Has a favourite Miles era opinion and will share it if you ask.</p>
+        </div>
+        <div class="performer-card reveal reveal-delay-2">
+          <div class="performer-img">
+            <!-- Piano illustration -->
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <rect width="200" height="200" fill="#0d1b2a"/>
+              <!-- Piano keys -->
+              <rect x="30" y="100" width="140" height="70" fill="#F2EED9" opacity="0.9" rx="2"/>
+              <rect x="30" y="100" width="140" height="8" fill="#1a1a1a" rx="1"/>
+              <!-- Black keys -->
+              <rect x="50" y="100" width="12" height="42" fill="#1a1a1a" rx="1"/>
+              <rect x="72" y="100" width="12" height="42" fill="#1a1a1a" rx="1"/>
+              <rect x="106" y="100" width="12" height="42" fill="#1a1a1a" rx="1"/>
+              <rect x="128" y="100" width="12" height="42" fill="#1a1a1a" rx="1"/>
+              <rect x="150" y="100" width="12" height="42" fill="#1a1a1a" rx="1"/>
+              <!-- Key lines -->
+              <line x1="62" y1="108" x2="62" y2="170" stroke="#ccc" stroke-width="0.5" opacity="0.5"/>
+              <line x1="84" y1="108" x2="84" y2="170" stroke="#ccc" stroke-width="0.5" opacity="0.5"/>
+              <line x1="96" y1="108" x2="96" y2="170" stroke="#ccc" stroke-width="0.5" opacity="0.5"/>
+              <line x1="118" y1="108" x2="118" y2="170" stroke="#ccc" stroke-width="0.5" opacity="0.5"/>
+              <line x1="140" y1="108" x2="140" y2="170" stroke="#ccc" stroke-width="0.5" opacity="0.5"/>
+              <line x1="162" y1="108" x2="162" y2="170" stroke="#ccc" stroke-width="0.5" opacity="0.5"/>
+              <!-- Music notes floating -->
+              <text x="70" y="80" fill="#C9A84C" font-size="18" opacity="0.5">♩</text>
+              <text x="110" y="65" fill="#C9A84C" font-size="14" opacity="0.4">♪</text>
+              <text x="140" y="85" fill="#C9A84C" font-size="16" opacity="0.3">♫</text>
+              <!-- Glow -->
+              <radialGradient id="pianoGlow" cx="50%" cy="70%" r="50%">
+                <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.1"/>
+                <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+              </radialGradient>
+              <rect width="200" height="200" fill="url(#pianoGlow)"/>
+            </svg>
+          </div>
+          <div class="performer-name">Simone Hale</div>
+          <div class="performer-role">Piano</div>
+          <p class="performer-desc">Classically trained, jazz-converted. Her left hand keeps time while her right does something unexpected. Regulars say she changes the room the moment she sits.</p>
+        </div>
+        <div class="performer-card reveal reveal-delay-3">
+          <div class="performer-img">
+            <!-- Double bass illustration -->
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <rect width="200" height="200" fill="#0d1b2a"/>
+              <!-- Bass body -->
+              <path d="M100 30 C115 35 125 55 122 80 C119 95 108 105 108 120 C108 140 120 155 118 165 C115 175 100 178 88 175 C76 172 68 160 70 150 C72 138 84 125 84 108 C84 92 74 80 76 62 C78 44 90 27 100 30Z" fill="#7A5C3A" stroke="#5a3020" stroke-width="1"/>
+              <!-- F holes -->
+              <path d="M94 95 L94 115" stroke="#0d1b2a" stroke-width="2"/>
+              <circle cx="94" cy="93" r="3" fill="#0d1b2a"/>
+              <circle cx="94" cy="117" r="3" fill="#0d1b2a"/>
+              <path d="M106 92 L106 112" stroke="#0d1b2a" stroke-width="2"/>
+              <circle cx="106" cy="90" r="3" fill="#0d1b2a"/>
+              <circle cx="106" cy="114" r="3" fill="#0d1b2a"/>
+              <!-- Strings -->
+              <line x1="90" y1="35" x2="88" y2="178" stroke="#C9A84C" stroke-width="0.7" opacity="0.7"/>
+              <line x1="96" y1="33" x2="95" y2="178" stroke="#C9A84C" stroke-width="0.7" opacity="0.7"/>
+              <line x1="102" y1="33" x2="102" y2="178" stroke="#C9A84C" stroke-width="0.7" opacity="0.7"/>
+              <line x1="108" y1="35" x2="109" y2="178" stroke="#C9A84C" stroke-width="0.7" opacity="0.7"/>
+              <!-- Neck -->
+              <rect x="93" y="10" width="14" height="30" fill="#5a3f25" rx="2"/>
+              <!-- Tuning pegs -->
+              <circle cx="90" cy="12" r="4" fill="#C9A84C" opacity="0.7"/>
+              <circle cx="110" cy="12" r="4" fill="#C9A84C" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="performer-name">Marcus Osei</div>
+          <div class="performer-role">Double Bass</div>
+          <p class="performer-desc">The anchor. His bass lines arrive before you notice them. Self-taught until 22, then everything else. The regulars stop talking when he solos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="section-label reveal" style="justify-content:center">Philosophy</div>
+      <div class="about-quote reveal">
+        Music and coffee are both best experienced slowly, with full attention. No multitasking encouraged.
+      </div>
+      <p class="reveal" style="color:var(--text-dim);font-size:0.8rem;max-width:600px;margin:0 auto;line-height:1.9;">Café Interlude was built for the kind of person who has a favourite Miles Davis era and an opinion about it. For those who know the difference between a kissaten and a café, and why it matters. For everyone who just needs a place to stay a little longer.</p>
+
+      <div class="about-grid">
+        <div class="about-pillar reveal reveal-delay-1" data-num="01">
+          <div class="about-pillar-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="about-pillar-title">No Clocks, No Rush</div>
+          <p class="about-pillar-body">Tables are never timed. We don't flash a look at 6pm. The interlude ends when you're ready — never when we are. Open noon to midnight, every day, with no last orders pressure until 11:45.</p>
+        </div>
+        <div class="about-pillar reveal reveal-delay-2" data-num="02">
+          <div class="about-pillar-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <div class="about-pillar-title">Vinyl. Always.</div>
+          <p class="about-pillar-body">No Spotify. No streaming. A curated collection of jazz vinyl played on a visible turntable. The night's selection is written on the chalkboard at street level. Regulars request records — and we take those requests seriously.</p>
+        </div>
+        <div class="about-pillar reveal reveal-delay-3" data-num="03">
+          <div class="about-pillar-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+          </div>
+          <div class="about-pillar-title">Coffee as Conversation</div>
+          <p class="about-pillar-body">Every cup here is a reason to stay. Single origin beans, rotated weekly, from farms our roaster visits personally. We don't do loyalty cards. We do good espresso, every time, without exception.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="gallery-inner">
+      <div class="reveal">
+        <div class="section-label">Atmosphere</div>
+        <h2 class="section-title">Inside <em>Interlude</em></h2>
+      </div>
+      <div class="gallery-masonry">
+        <!-- Gallery item 1 -->
+        <div class="gallery-item reveal">
+          <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="280" fill="#1E2B3A"/>
+            <!-- Jazz poster wall detail -->
+            <rect x="0" y="0" width="400" height="280" fill="url(#gallGrad1)"/>
+            <defs><linearGradient id="gallGrad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#162234"/><stop offset="100%" stop-color="#0d1b2a"/></linearGradient></defs>
+            <!-- Framed posters -->
+            <rect x="20" y="20" width="90" height="115" fill="#0a1520" stroke="#C9A84C" stroke-width="1.5"/>
+            <rect x="27" y="27" width="76" height="80" fill="#162234"/>
+            <text x="65" y="72" text-anchor="middle" fill="#C9A84C" font-size="12" font-family="serif" font-style="italic">COLTRANE</text>
+            <text x="65" y="88" text-anchor="middle" fill="#F2EED9" font-size="7" font-family="sans-serif" opacity="0.5">A Love Supreme</text>
+            <text x="65" y="120" text-anchor="middle" fill="#C9A84C" font-size="7">1964</text>
+            <!-- Back-lit glow -->
+            <radialGradient id="posterGlow1" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#C9A84C" stop-opacity="0.08"/><stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+            <rect x="15" y="15" width="100" height="125" fill="url(#posterGlow1)"/>
+            <rect x="130" y="30" width="80" height="100" fill="#0a1520" stroke="#C9A84C" stroke-width="1.5"/>
+            <rect x="136" y="36" width="68" height="65" fill="#162234"/>
+            <text x="170" y="72" text-anchor="middle" fill="#C9A84C" font-size="11" font-family="serif" font-style="italic">MILES</text>
+            <text x="170" y="84" text-anchor="middle" fill="#F2EED9" font-size="6" opacity="0.5">Kind of Blue</text>
+            <text x="170" y="118" text-anchor="middle" fill="#C9A84C" font-size="7">1959</text>
+            <rect x="230" y="15" width="100" height="130" fill="#0a1520" stroke="#C9A84C" stroke-width="1.5"/>
+            <rect x="237" y="22" width="86" height="85" fill="#162234"/>
+            <text x="280" y="68" text-anchor="middle" fill="#C9A84C" font-size="11" font-family="serif" font-style="italic">ELLA</text>
+            <text x="280" y="82" text-anchor="middle" fill="#F2EED9" font-size="7" opacity="0.5">At the Opera House</text>
+            <text x="280" y="128" text-anchor="middle" fill="#C9A84C" font-size="7">1957</text>
+            <!-- Floor candle glow -->
+            <radialGradient id="gallGlow1" cx="30%" cy="100%" r="50%"><stop offset="0%" stop-color="#C9A84C" stop-opacity="0.2"/><stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+            <rect width="400" height="280" fill="url(#gallGlow1)"/>
+          </svg>
+        </div>
+        <!-- Gallery item 2 -->
+        <div class="gallery-item reveal reveal-delay-1">
+          <svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="380" fill="#162234"/>
+            <!-- Espresso cup close up -->
+            <!-- Saucer -->
+            <ellipse cx="200" cy="320" rx="100" ry="22" fill="#3d2b1a" opacity="0.8"/>
+            <ellipse cx="200" cy="318" rx="95" ry="18" fill="#5a3f25" opacity="0.6"/>
+            <!-- Cup -->
+            <path d="M155 220 L165 310 L235 310 L245 220 Z" fill="#F2EED9" opacity="0.9"/>
+            <ellipse cx="200" cy="220" rx="45" ry="12" fill="#F2EED9" opacity="0.9"/>
+            <!-- Coffee surface -->
+            <ellipse cx="200" cy="220" rx="40" ry="10" fill="#3d1a0a"/>
+            <!-- Crema swirl -->
+            <path d="M175 218 C182 214 195 216 202 220 C209 224 195 228 185 224 C178 221 177 218 175 218" fill="#C9A84C" opacity="0.5"/>
+            <!-- Steam -->
+            <path d="M185 210 C183 195 190 185 185 170" stroke="#F2EED9" stroke-width="2" fill="none" opacity="0.25" stroke-linecap="round"/>
+            <path d="M200 206 C198 190 206 180 200 163" stroke="#F2EED9" stroke-width="2" fill="none" opacity="0.2" stroke-linecap="round"/>
+            <path d="M215 210 C213 194 220 184 215 168" stroke="#F2EED9" stroke-width="2" fill="none" opacity="0.15" stroke-linecap="round"/>
+            <!-- Matchbook beside cup -->
+            <rect x="255" y="290" width="35" height="22" fill="#0d1b2a" stroke="#C9A84C" stroke-width="1" rx="1"/>
+            <text x="272" y="305" text-anchor="middle" fill="#C9A84C" font-size="7" font-family="serif">CI</text>
+            <!-- Warm light pool -->
+            <radialGradient id="cupGlow" cx="50%" cy="80%" r="50%"><stop offset="0%" stop-color="#C9A84C" stop-opacity="0.18"/><stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+            <rect width="400" height="380" fill="url(#cupGlow)"/>
+            <!-- Dark marble surface -->
+            <rect x="0" y="330" width="400" height="50" fill="#2a2a2a" opacity="0.4"/>
+          </svg>
+        </div>
+        <!-- Gallery item 3 -->
+        <div class="gallery-item reveal reveal-delay-2">
+          <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="260" fill="#0d1b2a"/>
+            <!-- Ceiling Edison bulbs -->
+            <line x1="60" y1="0" x2="60" y2="55" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+            <ellipse cx="60" cy="62" rx="10" ry="14" fill="#C9A84C" opacity="0.2"/>
+            <ellipse cx="60" cy="62" rx="5" ry="7" fill="#F2EED9" opacity="0.35"/>
+            <line x1="160" y1="0" x2="160" y2="40" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+            <ellipse cx="160" cy="47" rx="10" ry="14" fill="#C9A84C" opacity="0.25"/>
+            <ellipse cx="160" cy="47" rx="5" ry="7" fill="#F2EED9" opacity="0.4"/>
+            <line x1="260" y1="0" x2="260" y2="60" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+            <ellipse cx="260" cy="67" rx="10" ry="14" fill="#C9A84C" opacity="0.2"/>
+            <ellipse cx="260" cy="67" rx="5" ry="7" fill="#F2EED9" opacity="0.3"/>
+            <line x1="360" y1="0" x2="360" y2="45" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+            <ellipse cx="360" cy="52" rx="10" ry="14" fill="#C9A84C" opacity="0.22"/>
+            <ellipse cx="360" cy="52" rx="5" ry="7" fill="#F2EED9" opacity="0.38"/>
+            <!-- Exposed timber ceiling -->
+            <rect x="0" y="0" width="400" height="25" fill="#2a1a0d" opacity="0.7"/>
+            <!-- Glow pools below bulbs -->
+            <radialGradient id="b1g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#C9A84C" stop-opacity="0.12"/><stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+            <ellipse cx="60" cy="130" rx="70" ry="100" fill="url(#b1g)"/>
+            <ellipse cx="260" cy="140" rx="70" ry="100" fill="url(#b1g)"/>
+            <!-- Table silhouettes in glow -->
+            <ellipse cx="60" cy="230" rx="55" ry="12" fill="#3d2b1a" opacity="0.5"/>
+            <ellipse cx="260" cy="230" rx="55" ry="12" fill="#3d2b1a" opacity="0.5"/>
+            <!-- Candles on tables -->
+            <rect x="56" y="210" width="5" height="22" fill="#F2EED9" opacity="0.6" rx="2"/>
+            <ellipse cx="58" cy="207" rx="4" ry="5" fill="#C9A84C" opacity="0.9"/>
+            <rect x="256" y="210" width="5" height="22" fill="#F2EED9" opacity="0.6" rx="2"/>
+            <ellipse cx="258" cy="207" rx="4" ry="5" fill="#C9A84C" opacity="0.9"/>
+          </svg>
+        </div>
+        <!-- Gallery item 4 -->
+        <div class="gallery-item reveal reveal-delay-1">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#1a2839"/>
+            <!-- Vinyl record shelf -->
+            <rect x="0" y="180" width="400" height="10" fill="#5a3f25"/>
+            <!-- Records in a row -->
+            <rect x="20" y="120" width="48" height="60" fill="#1a1a1a" rx="2"/>
+            <rect x="25" y="125" width="38" height="50" fill="#0d1b2a"/>
+            <text x="44" y="155" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">KIND OF</text>
+            <text x="44" y="164" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">BLUE</text>
+            <rect x="72" y="115" width="48" height="65" fill="#222" rx="2"/>
+            <rect x="77" y="120" width="38" height="52" fill="#111"/>
+            <text x="96" y="150" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">A LOVE</text>
+            <text x="96" y="160" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">SUPREME</text>
+            <rect x="124" y="122" width="48" height="58" fill="#1a1a1a" rx="2"/>
+            <rect x="129" y="127" width="38" height="47" fill="#0d1b2a"/>
+            <text x="148" y="154" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">ELLA AT</text>
+            <text x="148" y="163" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">CARNEGIE</text>
+            <rect x="176" y="118" width="48" height="62" fill="#111" rx="2"/>
+            <rect x="181" y="123" width="38" height="50" fill="#162234"/>
+            <text x="200" y="152" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">GIANT</text>
+            <text x="200" y="161" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">STEPS</text>
+            <rect x="228" y="120" width="48" height="60" fill="#1a1a1a" rx="2"/>
+            <rect x="233" y="125" width="38" height="49" fill="#0a1520"/>
+            <text x="252" y="153" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">BIRTH OF</text>
+            <text x="252" y="162" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">THE COOL</text>
+            <rect x="280" y="116" width="48" height="64" fill="#222" rx="2"/>
+            <rect x="285" y="121" width="38" height="53" fill="#111"/>
+            <text x="304" y="151" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">MINGUS</text>
+            <text x="304" y="161" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">AH UM</text>
+            <rect x="332" y="118" width="48" height="62" fill="#1a1a1a" rx="2"/>
+            <rect x="337" y="123" width="38" height="51" fill="#162234"/>
+            <text x="356" y="152" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">BLUE</text>
+            <text x="356" y="161" text-anchor="middle" fill="#C9A84C" font-size="5" font-family="serif">TRAIN</text>
+            <!-- Warm glow from above -->
+            <radialGradient id="recordGlow" cx="50%" cy="0%" r="60%"><stop offset="0%" stop-color="#C9A84C" stop-opacity="0.12"/><stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+            <rect width="400" height="300" fill="url(#recordGlow)"/>
+            <!-- Small label -->
+            <text x="200" y="240" text-anchor="middle" fill="#text-dim" font-size="7" font-family="sans-serif" fill="#C9A84C" opacity="0.3" letter-spacing="4">TONIGHT'S SELECTION</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="visit-inner">
+      <div class="visit-info reveal">
+        <div class="section-label">Find Us</div>
+        <h2 class="section-title">The <em>Descent</em></h2>
+        <p class="visit-address">
+          Basement Level<br/>
+          14 Interlude Passage<br/>
+          Soho, London W1D 4RJ<br/>
+          <br/>
+          Reached by staircase from street level.<br/>
+          A brass placard on the door. No overhead neon.
+        </p>
+        <div class="visit-detail-list">
+          <div class="visit-detail">
+            <div class="visit-detail-icon">◆</div>
+            <div class="visit-detail-text"><strong style="color:var(--brass)">Hours</strong><br/>Monday–Sunday: Noon — Midnight<br/>Friday–Saturday: Noon — 1 AM</div>
+          </div>
+          <div class="visit-detail">
+            <div class="visit-detail-icon">◆</div>
+            <div class="visit-detail-text"><strong style="color:var(--brass)">Reservations</strong><br/>Tables held for 20 minutes. Walk-ins always welcome at the bar. Email: hello@cafeinterlude.com</div>
+          </div>
+          <div class="visit-detail">
+            <div class="visit-detail-icon">◆</div>
+            <div class="visit-detail-text"><strong style="color:var(--brass)">Groups</strong><br/>We warmly accommodate up to six. Larger groups are politely redirected — the sound design suffers.</div>
+          </div>
+          <div class="visit-detail">
+            <div class="visit-detail-icon">◆</div>
+            <div class="visit-detail-text"><strong style="color:var(--brass)">Nearest Tube</strong><br/>Tottenham Court Road (2 min) · Oxford Circus (5 min)</div>
+          </div>
+        </div>
+        <a href="mailto:hello@cafeinterlude.com" class="btn-primary" style="display:inline-block;margin-top:3rem">Reserve Your Table</a>
+      </div>
+
+      <div class="visit-map reveal reveal-delay-1">
+        <!-- Stylised map illustration -->
+        <svg width="100%" height="100%" viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg" style="min-height:400px">
+          <rect width="480" height="420" fill="#0d1b2a"/>
+          <!-- Street grid -->
+          <rect x="0" y="90" width="480" height="12" fill="#1E2B3A" opacity="0.8"/>
+          <rect x="0" y="200" width="480" height="12" fill="#1E2B3A" opacity="0.8"/>
+          <rect x="0" y="310" width="480" height="12" fill="#1E2B3A" opacity="0.8"/>
+          <rect x="80" y="0" width="12" height="420" fill="#1E2B3A" opacity="0.8"/>
+          <rect x="200" y="0" width="12" height="420" fill="#1E2B3A" opacity="0.8"/>
+          <rect x="320" y="0" width="12" height="420" fill="#1E2B3A" opacity="0.8"/>
+          <rect x="420" y="0" width="12" height="420" fill="#1E2B3A" opacity="0.8"/>
+          <!-- City blocks -->
+          <rect x="0" y="0" width="78" height="88" fill="#162234"/>
+          <rect x="94" y="0" width="104" height="88" fill="#162234"/>
+          <rect x="214" y="0" width="104" height="88" fill="#162234"/>
+          <rect x="334" y="0" width="84" height="88" fill="#162234"/>
+          <rect x="0" y="104" width="78" height="94" fill="#162234"/>
+          <rect x="94" y="104" width="104" height="94" fill="#1E2B3A"/>
+          <rect x="214" y="104" width="104" height="94" fill="#162234"/>
+          <rect x="334" y="104" width="144" height="94" fill="#162234"/>
+          <rect x="0" y="214" width="78" height="94" fill="#1E2B3A"/>
+          <rect x="94" y="214" width="104" height="94" fill="#162234"/>
+          <rect x="214" y="214" width="104" height="94" fill="#162234"/>
+          <rect x="334" y="214" width="144" height="94" fill="#1E2B3A"/>
+          <rect x="0" y="324" width="78" height="96" fill="#162234"/>
+          <rect x="94" y="324" width="104" height="96" fill="#1E2B3A"/>
+          <rect x="214" y="324" width="104" height="96" fill="#162234"/>
+          <rect x="334" y="324" width="144" height="96" fill="#162234"/>
+          <!-- Street labels -->
+          <text x="100" y="97" fill="#C9A84C" font-size="7" opacity="0.5" font-family="sans-serif" letter-spacing="2">OXFORD STREET</text>
+          <text x="100" y="207" fill="#C9A84C" font-size="7" opacity="0.5" font-family="sans-serif" letter-spacing="2">SHAFTESBURY AVE</text>
+          <text x="76" y="155" fill="#C9A84C" font-size="6" opacity="0.4" font-family="sans-serif" writing-mode="vertical-rl">DEAN STREET</text>
+          <text x="196" y="155" fill="#C9A84C" font-size="6" opacity="0.4" font-family="sans-serif" writing-mode="vertical-rl">WARDOUR ST</text>
+          <!-- Location pin -->
+          <circle cx="150" cy="155" r="16" fill="#C9A84C" opacity="0.15"/>
+          <circle cx="150" cy="155" r="8" fill="#C9A84C" opacity="0.9"/>
+          <circle cx="150" cy="155" r="4" fill="#0d1b2a"/>
+          <!-- Pulsing ring -->
+          <circle cx="150" cy="155" r="20" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.4">
+            <animate attributeName="r" from="16" to="30" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Label -->
+          <rect x="164" y="140" width="80" height="30" fill="#0d1b2a" stroke="#C9A84C" stroke-width="0.8" rx="2"/>
+          <text x="204" y="153" text-anchor="middle" fill="#C9A84C" font-size="6" font-family="serif">CAFÉ</text>
+          <text x="204" y="164" text-anchor="middle" fill="#C9A84C" font-size="6" font-family="serif">INTERLUDE</text>
+          <!-- Compass -->
+          <circle cx="440" cy="380" r="20" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+          <text x="440" y="364" text-anchor="middle" fill="#C9A84C" font-size="7" opacity="0.5">N</text>
+          <text x="440" y="398" text-anchor="middle" fill="#C9A84C" font-size="7" opacity="0.5">S</text>
+          <line x1="440" y1="366" x2="440" y2="394" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter">
+    <div class="newsletter-title">Stay for One More Record</div>
+    <p class="newsletter-sub">The weekly vinyl programme, late-night events, and first access to live jazz reservations.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="your@email.com" />
+      <button type="button">Subscribe</button>
+    </div>
+    <p style="font-size:0.55rem;letter-spacing:0.2em;color:rgba(13,27,42,0.4);margin-top:1.5rem;">No spam. Only things worth knowing. Unsubscribe anytime.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 40 40" fill="none" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="#C9A84C" stroke-width="1"/>
+            <path d="M8 26 C8 26 10 22 14 20 C18 18 20 16 22 13 C24 10 26 8 28 9 C30 10 30 12 28 14 C26 16 24 17 24 20 C24 23 26 26 29 28 C31 30 32 32 30 33 C28 34 25 31 22 28" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            <circle cx="9" cy="27" r="3" stroke="#C9A84C" stroke-width="1" fill="none"/>
+          </svg>
+          <span class="footer-logo-text">Café Interlude</span>
+        </div>
+        <p class="footer-tagline">"Between the notes,<br/>find your cup."</p>
+        <p style="font-size:0.65rem;color:var(--text-dim);line-height:1.8;">14 Interlude Passage, Basement<br/>Soho, London W1D 4RJ<br/>hello@cafeinterlude.com</p>
+        <div class="footer-social" style="margin-top:1.5rem">
+          <a href="#" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Spotify">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 13.5C10.5 12 14.5 11.5 17 13"/><path d="M7 10.5C10.5 9 15.5 8.5 18 10"/><path d="M9 16.5C11.5 15 14.5 14.5 16 16"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Visit</div>
+        <ul class="footer-links">
+          <li><a href="#menu-section">Menu</a></li>
+          <li><a href="#live">Live Jazz</a></li>
+          <li><a href="#vinyl">Experience</a></li>
+          <li><a href="#visit">Directions</a></li>
+          <li><a href="#visit">Reservations</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Hours</div>
+        <ul class="footer-links">
+          <li><a href="#">Mon – Thu: Noon–Midnight</a></li>
+          <li><a href="#">Fri – Sat: Noon–1 AM</a></li>
+          <li><a href="#">Sunday: Noon–Midnight</a></li>
+          <li><a href="#live">Live Jazz: Fri & Sat 8–11 PM</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">More</div>
+        <ul class="footer-links">
+          <li><a href="#story-section">Our Story</a></li>
+          <li><a href="#about">Philosophy</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Café Interlude · London · Midnight Navy · Aged Brass · Very Good Espresso</div>
+      <div class="footer-copy">Vinyl Only · No Neon · No Timers</div>
+    </div>
+  </footer>
+
+  <script>
+    // ── CURSOR ──
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+    // Ring follows with delay
+    let rx = 0, ry = 0;
+    function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animRing);
+    }
+    animRing();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '20px'; cursor.style.height = '20px';
+        ring.style.width = '56px'; ring.style.height = '56px';
+        ring.style.opacity = '0.3';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '10px'; cursor.style.height = '10px';
+        ring.style.width = '36px'; ring.style.height = '36px';
+        ring.style.opacity = '0.5';
+      });
+    });
+
+    // ── NAV SCROLL ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── HAMBURGER ──
+    const hamburger = document.getElementById('hamburger');
+    const drawer = document.getElementById('navDrawer');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      drawer.classList.toggle('open');
+      document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeDrawer() {
+      hamburger.classList.remove('open');
+      drawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── SCROLL REVEAL ──
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => revealObs.observe(el));
+
+    // ── MENU TABS ──
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+      });
+    });
+
+    // ── HERO CANVAS — Jazz Waveform ──
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    let time = 0;
+    function drawWave() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = canvas.width;
+      const cy = canvas.height;
+
+      // Multiple jazz-inspired sine waves
+      const waves = [
+        { freq: 0.008, amp: 60, speed: 0.8, y: cy * 0.3, alpha: 0.3, color: '#C9A84C' },
+        { freq: 0.012, amp: 40, speed: 1.2, y: cy * 0.5, alpha: 0.2, color: '#C9A84C' },
+        { freq: 0.006, amp: 80, speed: 0.5, y: cy * 0.7, alpha: 0.15, color: '#7A5C3A' },
+        { freq: 0.02, amp: 25, speed: 2.0, y: cy * 0.45, alpha: 0.1, color: '#F2EED9' },
+        { freq: 0.009, amp: 55, speed: 0.9, y: cy * 0.6, alpha: 0.12, color: '#C9A84C' },
+      ];
+
+      waves.forEach(w => {
+        ctx.beginPath();
+        ctx.moveTo(0, w.y);
+        for (let x = 0; x < cx; x += 2) {
+          // Jazz-style: irregular, with harmonics
+          const y = w.y
+            + Math.sin(x * w.freq + time * w.speed) * w.amp
+            + Math.sin(x * w.freq * 2.1 + time * w.speed * 0.7) * (w.amp * 0.3)
+            + Math.sin(x * w.freq * 0.5 + time * w.speed * 1.3) * (w.amp * 0.5);
+          ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = w.color;
+        ctx.globalAlpha = w.alpha;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+
+      time += 0.015;
+      requestAnimationFrame(drawWave);
+    }
+    drawWave();
+
+    // ── NEWSLETTER BUTTON ──
+    document.querySelector('.newsletter-form button').addEventListener('click', function() {
+      const input = document.querySelector('.newsletter-form input');
+      if (input.value && input.value.includes('@')) {
+        this.textContent = 'You\'re In ♪';
+        this.style.background = '#C9A84C';
+        this.style.color = '#0D1B2A';
+        input.value = '';
+        setTimeout(() => {
+          this.textContent = 'Subscribe';
+          this.style.background = '';
+          this.style.color = '';
+        }, 3000);
+      }
+    });
+
+    // ── VINYL RECORD - Pause on hover ──
+    const record = document.querySelector('.vinyl-record');
+    if (record) {
+      record.addEventListener('mouseenter', () => {
+        record.style.animationPlayState = 'paused';
+      });
+      record.addEventListener('mouseleave', () => {
+        record.style.animationPlayState = 'running';
+      });
+    }
+  </script>
+</body>
+</html>
